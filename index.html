@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dm.mk | Premium Products</title>
+<meta name="description" content="Discover the premium product collection from dm.mk — crafted for quality, designed for life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header" id="header">
+<div class="container nav">
+<a href="#" class="logo">dm<span>.</span>mk</a>
+<button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+<nav class="nav-menu" id="nav-menu">
+<ul>
+<li><a href="#home" class="nav-link">Home</a></li>
+<li><a href="#products" class="nav-link">Products</a></li>
+<li><a href="#categories" class="nav-link">Categories</a></li>
+<li><a href="#about" class="nav-link">About</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+<div class="nav-actions">
+<button class="icon-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+<button class="icon-btn" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="1" cy="5" r="1"/><circle cx="17" cy="5" r="1"/><path d="M1 2h16l2 15H3L1 2z"/></svg><span class="cart-count" id="cart-count">0</span>
+</button>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-bg"></div>
+<div class="container hero-content">
+<div class="hero-badge">New Collection</div>
+<h1 class="hero-title">Premium Products,<br><span class="gradient-text">Crafted for You.</span></h1>
+<p class="hero-sub">Discover the dm.mk collection — where quality meets design. Curated essentials for every moment of your day.</p>
+<div class="hero-actions">
+<a href="#products" class="btn btn-primary">Shop Collection</a>
+<a href="#categories" class="btn btn-outline">Explore Categories</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><span class="stat-value">500+</span><span class="stat-label">Products</span></div>
+<div class="stat"><span class="stat-value">24h</span><span class="stat-label">Delivery</span></div>
+<div class="stat"><span class="stat-value">5★</span><span class="stat-label">Rated</span></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="container">
+<div class="section-header">
+<h2 class="section-title">Featured Products</h2>
+<p class="section-desc">Handpicked favorites from our collection.</p>
+</div>
+
+<div class="filter-bar" role="search" aria-label="Product filters">
+<input type="text" id="search-input" class="search-input" placeholder="Search products...">
+<div class="filter-pills" id="filter-pills">
+<button class="filter-pill active" data-filter="all">All</button>
+<button class="filter-pill" data-filter="electronics">Electronics</button>
+<button class="filter-pill" data-filter="home">Home &amp; Living</button>
+<button class="filter-pill" data-filter="fashion">Fashion</button>
+<button class="filter-pill" data-filter="beauty">Beauty</button>
+<button class="filter-pill" data-filter="sport">Sport</button>
+</div>
+</div>
+
+<div class="product-grid" id="product-grid">
+</div>
+
+<div class="load-more-wrap" style="text-align:center; margin-top:2rem;">
+<button class="btn btn-outline load-more" id="load-more" style="display:none;">Load More</button>
+</div>
+</div>
+</section>
+
+<section class="section bg-alt" id="categories">
+<div class="container">
+<div class="section-header">
+<h2 class="section-title">Shop by Category</h2>
+<p class="section-desc">Explore our curated product categories.</p>
+</div>
+<div class="category-grid">
+<div class="category-card" data-category="electronics">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Electronics</h3>
+<p>Smart devices, audio, and accessories.</p>
+</div>
+</div>
+<div class="category-card" data-category="home">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Home &amp; Living</h3>
+<p>Comfort and style for your space.</p>
+</div>
+</div>
+<div class="category-card" data-category="fashion">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Fashion</h3>
+<p>Timeless pieces for every season.</p>
+</div>
+</div>
+<div class="category-card" data-category="beauty">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Beauty</h3>
+<p>Essentials for self-care and glow.</p>
+</div>
+</div>
+<div class="category-card" data-category="sport">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Sport</h3>
+<p>Gear to keep you moving.</p>
+</div>
+</div>
+<div class="category-card" data-category="lifestyle">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Lifestyle</h3>
+<p>Curated everyday essentials.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section cta" id="about">
+<div class="container">
+<div class="cta-content">
+<div>
+<h2 class="cta-title">Join the dm.mk Community</h2>
+<p class="cta-desc">Subscribe to get early access to new drops, exclusive offers, and styling tips.</p>
+</div>
+<form class="cta-form" id="newsletter">
+<input type="email" placeholder="Enter your email" required>
+<button type="submit" class="btn btn-primary">Subscribe</button>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<div class="section-header">
+<h2 class="section-title">Get in Touch</h2>
+<p class="section-desc">Have a question? We'd love to hear from you.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<p><strong>Email:</strong> hello@dm.mk</p>
+<p><strong>Web:</strong> dm.mk</p>
+<p><strong>Follow:</strong> @dm.mk</p>
+</div>
+<div class="contact-form">
+<form>
+<div class="form-group">
+<label>Name</label>
+<input type="text" placeholder="Your name" required>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" placeholder="you@example.com" required>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea placeholder="How can we help?" required></textarea>
+</div>
+<button type="submit" class="btn btn-primary">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo">dm<span>.</span>mk</a>
+<p class="footer-desc">Premium products, crafted with care.</p>
+</div>
+<div class="footer-links">
+<h4>Shop</h4>
+<ul>
+<li><a href="#products">All Products</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#">New Arrivals</a></li>
+<li><a href="#">Best Sellers</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#">FAQ</a></li>
+<li><a href="#">Shipping</a></li>
+<li><a href="#">Returns</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>Legal</h4>
+<ul>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; <span id="year"></span> dm.mk. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="product-modal" id="product-modal" aria-hidden="true">
+<div class="modal-backdrop" id="modal-backdrop"></div>
+<div class="modal-content">
+<button class="modal-close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+<div class="modal-body">
+<div class="modal-image" id="modal-image"></div>
+<div class="modal-info">
+<h2 class="modal-title" id="modal-title">Product Name</h2>
+<div class="modal-meta">
+<span class="modal-category" id="modal-category">Category</span>
+<span class="modal-price" id="modal-price">$0.00</span>
+</div>
+<p class="modal-desc" id="modal-desc">Product description goes here.</p>
+<div class="modal-actions">
+<div class="qty-selector">
+<button class="qty-btn" data-action="decrease">-</button>
+<input type="number" value="1" min="1" max="99">
+<button class="qty-btn" data-action="increase">+</button>
+</div>
+<button class="btn btn-primary modal-add" id="modal-add">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
