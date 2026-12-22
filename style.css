@@ -56,7 +56,7 @@ background:linear-gradient(to right,var(--color-text),#c7c9d4);
 .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem}
 .logo{font-family:"Playfair Display",serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;color:var(--color-text)}
 .logo span{color:var(--color-accent)}
-.nav-menu{display:none;gap:1.75rem;align-items:center}
+.nav-menu{display:flex;gap:1.75rem;align-items:center}
 .nav-menu ul{display:flex;gap:1.75rem;list-style:none}
 .nav-link{
 color:var(--color-text-muted);
@@ -73,6 +73,7 @@ background:var(--color-surface);
 border:1px solid rgba(255,255,255,0.08);
 color:var(--color-text-muted);
 display:grid;place-items:center;
+position:relative;
 transition:var(--transition);
 }
 .icon-btn:hover{color:var(--color-text);border-color:rgba(255,255,255,0.2);transform:translateY(-2px)}
@@ -328,7 +329,7 @@ font-size:0.8rem;text-align:center
 }
 
 /* Modal */
-.product-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify:center;padding:1.5rem}
+.product-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1.5rem}
 .modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px)}
 .modal-content{
 position:relative;z-index:2;
@@ -375,6 +376,74 @@ box-shadow:0 0 24px var(--color-accent-glow);transition:var(--transition);
 }
 .modal-add:hover{filter:brightness(1.1);transform:translateY(-2px)}
 
+/* In-store music */
+.music{background:radial-gradient(700px circle at 85% 0%,rgba(16,185,129,0.10),transparent 45%),radial-gradient(600px circle at 10% 100%,rgba(124,58,237,0.12),transparent 45%)}
+.player{display:grid;grid-template-columns:1.4fr 1fr;gap:1.75rem;max-width:1100px;margin:0 auto}
+.player-main,.queue{
+background:var(--color-card);
+border:1px solid rgba(255,255,255,0.06);
+border-radius:var(--radius-lg);
+padding:1.75rem;
+}
+.player-main{display:flex;flex-direction:column;gap:1.5rem}
+.np{display:flex;gap:1.5rem;align-items:center}
+.np-cover{
+flex:0 0 140px;height:140px;border-radius:var(--radius-md);
+background:linear-gradient(135deg,var(--color-accent),#10b981) center/cover no-repeat;
+box-shadow:var(--shadow);
+}
+.music-playing .np-cover{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--color-accent-glow)}50%{box-shadow:0 0 0 14px rgba(124,58,237,0)}}
+.np-text{min-width:0}
+.np-label{font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#6ee7b7}
+.np-title{font-family:"Playfair Display",serif;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:700;line-height:1.2;margin:0.35rem 0 0.4rem;overflow-wrap:anywhere}
+.np-meta{color:var(--color-text-muted);font-size:0.9rem}
+.player-controls{display:flex;align-items:center;gap:0.75rem}
+.ctrl{
+width:48px;height:48px;border-radius:50%;
+display:grid;place-items:center;
+color:var(--color-text);background:var(--color-surface);
+border:1px solid rgba(255,255,255,0.1);transition:var(--transition);
+}
+.ctrl:hover:not(:disabled){border-color:rgba(255,255,255,0.3);transform:translateY(-2px)}
+.ctrl:disabled{opacity:0.4;cursor:default}
+.ctrl-play{width:64px;height:64px;background:linear-gradient(135deg,var(--color-accent),var(--color-accent-hover));border:none;color:#fff;box-shadow:0 0 24px var(--color-accent-glow)}
+.ctrl-play .i-pause{display:none}
+.ctrl-play.is-playing .i-play{display:none}
+.ctrl-play.is-playing .i-pause{display:block}
+.ctrl-toggle{margin-left:auto;color:var(--color-text-muted)}
+.ctrl-toggle.active{color:#fff;border-color:var(--color-accent);background:rgba(124,58,237,0.25)}
+.mc-frame{border-radius:var(--radius-sm);overflow:hidden;background:var(--color-surface);min-height:60px;display:none}
+.mc-frame.active{display:block}
+.mc-frame iframe{display:block;width:100%;height:60px;border:0}
+.player-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-store{padding:0.65rem 1.2rem;font-size:0.9rem}
+.mc-credit{color:var(--color-text-muted);font-size:0.85rem}
+.mc-credit:hover{color:var(--color-text)}
+.queue{display:flex;flex-direction:column;min-height:0}
+.queue-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.queue-head h4{font-size:1rem;font-weight:700}
+.queue-count{color:var(--color-text-muted);font-size:0.8rem}
+.queue-list{list-style:none;display:flex;flex-direction:column;gap:0.35rem;overflow-y:auto;max-height:440px}
+.queue-item{
+width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:0.75rem;align-items:center;
+padding:0.5rem;border-radius:10px;text-align:left;color:var(--color-text);transition:background 0.2s;
+}
+.queue-item:hover{background:rgba(255,255,255,0.05)}
+.queue-cover{width:40px;height:40px;border-radius:6px;background:var(--color-surface) center/cover no-repeat}
+.queue-name{font-size:0.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-len{font-size:0.75rem;color:var(--color-text-muted);white-space:nowrap}
+
+/* Store mode: only the player, full screen, large controls */
+body.store-mode>header,body.store-mode>section:not(#music),body.store-mode>footer{display:none}
+body.store-mode #music{min-height:100vh;display:flex;align-items:center;padding:2rem 0}
+body.store-mode #music .container{width:100%}
+body.store-mode .np-cover{flex-basis:200px;height:200px}
+.store-start{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(11,12,16,0.92);backdrop-filter:blur(10px)}
+.store-start[hidden]{display:none}
+.store-start-btn{display:flex;flex-direction:column;align-items:center;gap:1.25rem;color:#fff;font-size:1.4rem;font-weight:700}
+.store-start-btn svg{width:140px;height:140px;padding:40px;border-radius:50%;background:linear-gradient(135deg,var(--color-accent),var(--color-accent-hover));box-shadow:0 0 60px var(--color-accent-glow)}
+
 /* Utils */
 .hidden{display:none!important}
 
@@ -390,4 +459,9 @@ flex-direction:column;padding:4rem 2rem 2rem;gap:2rem;transform:translateX(100%)
 .modal-body{grid-template-columns:1fr;padding:1.5rem}
 .footer-grid{grid-template-columns:1fr;gap:2rem}
 .hero-stats{gap:1.5rem}
+.player{grid-template-columns:1fr}
+.np{flex-direction:column;text-align:center}
+.np-cover{flex-basis:auto;width:160px;height:160px}
+.player-controls{justify-content:center}
+.ctrl-toggle{margin-left:0}
 }

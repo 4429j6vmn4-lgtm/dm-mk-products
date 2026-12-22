@@ -5,7 +5,7 @@ const products = [
 {id:4,name:"Glow Serum Set",category:"beauty",price:42.00,desc:"Hydrating vitamin C serum duo for radiant skin. Dermatologist-tested, cruelty-free, and packaged in recyclable glass.",badge:"Eco",image:"https://images.unsplash.com/photo-1556228578-0d85b6f3e1e5?w=600&q=80"},
 {id:5,name:"Nova Smartwatch",category:"electronics",price:199.00,desc:"Health-focused smartwatch with heart-rate, sleep tracking, and GPS. Always-on Retina display in a titanium case.",badge:"Bestseller",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"},
 {id:6,name:"Terracotta Planter Trio",category:"home",price:38.00,desc:"Set of three hand-glazed ceramic planters in earthy tones. Includes drainage saucers for happy indoor plants.",badge:"Handmade",image:"https://images.unsplash.com/photo-1590507218431-034c7bfd6e4e?w=600&q=80"},
-{id:7,name":"Urban Tote Bag",category:"fashion",price:75.00,desc:"Spacious canvas tote with leather accents and interior pockets. Designed for laptops, groceries, and daily adventures.",badge:"New",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"},
+{id:7,name:"Urban Tote Bag",category:"fashion",price:75.00,desc:"Spacious canvas tote with leather accents and interior pockets. Designed for laptops, groceries, and daily adventures.",badge:"New",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"},
 {id:8,name:"Calm Diffuser",category:"beauty",price:54.00,desc:"Ultrasonic aroma diffuser with soft LED glow and timer. Fill your space with essential oils and tranquility.",badge:"Wellness",image:"https://images.unsplash.com/photo-1601302293692-79ebc59113a2?w=600&q=80"},
 {id:9,name:"Trail Pro Bottle",category:"sport",price:32.00,desc:"Insulated stainless steel bottle that keeps drinks cold for 24h or hot for 12h. Leak-proof and BPA-free.",badge:"Eco",image:"https://images.unsplash.com/photo-1602124112738-f6952bbe6f63?w=600&q=80"},
 {id:10,name:"Echo Earbuds",category:"electronics",price:89.00,desc:"True wireless earbuds with adaptive ANC, spatial audio, and IPX4 water resistance. Compact charging case included.",badge:"Bestseller",image:"https://images.unsplash.com/photo-1590658159793-096cbe3a5b3c?w=600&q=80"},
@@ -91,13 +91,25 @@ render();
 });
 loadMore.addEventListener('click',()=>{displayed+=12;render();});
 
+// Mobile menu
+const navToggle=document.querySelector('.nav-toggle');
+const navMenu=document.getElementById('nav-menu');
+function setMenu(open){
+navMenu.classList.toggle('open',open);
+navToggle.setAttribute('aria-expanded',String(open));
+}
+navToggle.addEventListener('click',()=>setMenu(!navMenu.classList.contains('open')));
+
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
 a.addEventListener('click',e=>{
 const hash=a.getAttribute('href');
 if(hash&&hash.startsWith('#')&&hash.length>1){
+const target=document.querySelector(hash);
+if(!target)return;
 e.preventDefault();
-document.querySelector(hash).scrollIntoView({behavior:'smooth'});
+setMenu(false);
+target.scrollIntoView({behavior:'smooth'});
 }
 });
 });
