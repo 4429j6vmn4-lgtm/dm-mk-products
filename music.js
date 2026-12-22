@@ -292,6 +292,15 @@
     buildQueue(false);
     [btnPlay, btnPrev, btnNext].forEach(b => { b.disabled = false; });
     npLabel.textContent = t('np.ready');
+    // ?store&autostart: start playing without a tap. Works when the browser allows autoplay
+    // (store PC: Chrome started with --autoplay-policy=no-user-gesture-required, see STORE-SETUP.md).
+    // If the browser blocks it, the "Tap to start" screen comes back after 10 seconds.
+    if (params.has('autostart') && document.body.classList.contains('store-mode')) {
+      storeStart.hidden = true;
+      keepAwake();
+      playAt(0);
+      setTimeout(() => { if (!playing) storeStart.hidden = false; }, 10000);
+    }
   }).catch(err => {
     console.error(err);
     npLabel.textContent = t('np.unavailable');
