@@ -242,3 +242,7 @@ body.store-mode .np-cover{flex-basis:200px;height:200px}
 .ctrl-toggle{margin-left:auto}
 .footer-grid{grid-template-columns:1fr}
 }
+
+/* Real product photos */
+.product-image img,.modal-image img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.product-actions a.btn-sm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}

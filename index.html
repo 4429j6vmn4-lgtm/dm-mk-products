@@ -30,8 +30,6 @@
 </ul>
 <div class="nav-actions">
 <button class="icon-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-<button class="icon-btn" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-count" id="cart-count">0</span>
-</button>
 </div>
 </nav>
 </div>
@@ -113,19 +111,20 @@
 <section class="section" id="products">
 <div class="container">
 <div class="section-header">
-<h2 class="section-title">Featured Products</h2>
-<p class="section-desc">Handpicked favorites from our collection.</p>
+<h2 class="section-title">dm brands</h2>
+<p class="section-desc">Everyday favourites from dm's own brands. Ask in store for availability and prices.</p>
 </div>
 
 <div class="filter-bar" role="search" aria-label="Product filters">
-<input type="text" id="search-input" class="search-input" placeholder="Search products...">
+<input type="text" id="search-input" class="search-input" placeholder="Search products or brands...">
 <div class="filter-pills" id="filter-pills">
 <button class="filter-pill active" data-filter="all">All</button>
-<button class="filter-pill" data-filter="electronics">Electronics</button>
-<button class="filter-pill" data-filter="home">Home &amp; Living</button>
-<button class="filter-pill" data-filter="fashion">Fashion</button>
-<button class="filter-pill" data-filter="beauty">Beauty</button>
-<button class="filter-pill" data-filter="sport">Sport</button>
+<button class="filter-pill" data-filter="face">Face care</button>
+<button class="filter-pill" data-filter="hair">Hair</button>
+<button class="filter-pill" data-filter="body">Body care</button>
+<button class="filter-pill" data-filter="baby">Baby</button>
+<button class="filter-pill" data-filter="home">Home</button>
+<button class="filter-pill" data-filter="health">Health &amp; food</button>
 </div>
 </div>
 
@@ -141,50 +140,50 @@
 <section class="section bg-alt" id="categories">
 <div class="container">
 <div class="section-header">
-<h2 class="section-title">Shop by Category</h2>
-<p class="section-desc">Explore our curated product categories.</p>
+<h2 class="section-title">Browse by category</h2>
+<p class="section-desc">Find the right product for every part of your day.</p>
 </div>
 <div class="category-grid">
-<div class="category-card" data-category="electronics">
+<div class="category-card" data-category="face">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Electronics</h3>
-<p>Smart devices, audio, and accessories.</p>
+<h3>Face care</h3>
+<p>Balea, alverde and more.</p>
+</div>
+</div>
+<div class="category-card" data-category="hair">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Hair</h3>
+<p>Shampoo, oils and salon care.</p>
+</div>
+</div>
+<div class="category-card" data-category="body">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Body care</h3>
+<p>Shower, lotion and deodorant.</p>
+</div>
+</div>
+<div class="category-card" data-category="baby">
+<div class="category-img"></div>
+<div class="category-info">
+<h3>Baby</h3>
+<p>babylove wipes and nappies.</p>
 </div>
 </div>
 <div class="category-card" data-category="home">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Home &amp; Living</h3>
-<p>Comfort and style for your space.</p>
+<h3>Home</h3>
+<p>Denkmit and Profissimo.</p>
 </div>
 </div>
-<div class="category-card" data-category="fashion">
+<div class="category-card" data-category="health">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Fashion</h3>
-<p>Timeless pieces for every season.</p>
-</div>
-</div>
-<div class="category-card" data-category="beauty">
-<div class="category-img"></div>
-<div class="category-info">
-<h3>Beauty</h3>
-<p>Essentials for self-care and glow.</p>
-</div>
-</div>
-<div class="category-card" data-category="sport">
-<div class="category-img"></div>
-<div class="category-info">
-<h3>Sport</h3>
-<p>Gear to keep you moving.</p>
-</div>
-</div>
-<div class="category-card" data-category="lifestyle">
-<div class="category-img"></div>
-<div class="category-info">
-<h3>Lifestyle</h3>
-<p>Curated everyday essentials.</p>
+<h3>Health &amp; food</h3>
+<p>Mivolis, Dontodent and dmBio.</p>
 </div>
 </div>
 </div>
@@ -286,16 +285,11 @@
 <h2 class="modal-title" id="modal-title">Product Name</h2>
 <div class="modal-meta">
 <span class="modal-category" id="modal-category">Category</span>
-<span class="modal-price" id="modal-price">$0.00</span>
+<span class="modal-price" id="modal-price"></span>
 </div>
 <p class="modal-desc" id="modal-desc">Product description goes here.</p>
 <div class="modal-actions">
-<div class="qty-selector">
-<button class="qty-btn" data-action="decrease">-</button>
-<input type="number" value="1" min="1" max="99">
-<button class="qty-btn" data-action="increase">+</button>
-</div>
-<button class="btn btn-primary modal-add" id="modal-add">Add to Cart</button>
+<a class="btn btn-primary" id="modal-link" href="https://www.dm.mk/" target="_blank" rel="noopener">See the brand on dm.mk ↗</a>
 </div>
 </div>
 </div>
