@@ -10,7 +10,7 @@
   const MIN_LENGTH = 20 * 60;      // skip short uploads (single tracks, intros)
   const MAX_LENGTH = 4 * 60 * 60;  // skip very long uploads (other artists' marathons)
   // Mixes not suitable for a family store. Matched against title and URL.
-  const EXCLUDE = /pussy|klito|coitus|picku|guzen|gejshi|lucifer|sex|fuck/i;
+  const EXCLUDE = /pussy|klito|coitus|picku|guzen|gejshi|lucifer|sex|fuck|eboteka/i;
   // Tag keywords for each style filter.
   const MOODS = {
     all: null,
