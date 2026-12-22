@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
+<script src="i18n.js"></script>
 </head>
 <body>
 
@@ -21,12 +22,13 @@
 </button>
 <nav class="nav-menu" id="nav-menu">
 <ul>
-<li><a href="#home" class="nav-link">Home</a></li>
-<li><a href="#products" class="nav-link">Products</a></li>
-<li><a href="#music" class="nav-link">Music</a></li>
-<li><a href="#categories" class="nav-link">Categories</a></li>
+<li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+<li><a href="#products" class="nav-link" data-i18n="nav.products">Products</a></li>
+<li><a href="#music" class="nav-link" data-i18n="nav.music">Music</a></li>
+<li><a href="#categories" class="nav-link" data-i18n="nav.categories">Categories</a></li>
 </ul>
 <div class="nav-actions">
+<button class="lang-switch" id="lang-switch" type="button">EN</button>
 <button class="icon-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
 </div>
 </nav>
@@ -36,21 +38,21 @@
 <section class="hero" id="home">
 <div class="hero-bg"></div>
 <div class="container hero-content">
-<div class="hero-badge">dm.mk &middot; Collection</div>
-<h1 class="hero-title">Everyday essentials,<br><span class="gradient-text">simply chosen.</span></h1>
-<p class="hero-sub">Care, home and lifestyle products for everyone. Clear choices, honest quality, made for your day.</p>
+<div class="hero-badge" data-i18n="hero.badge">dm.mk &middot; Collection</div>
+<h1 class="hero-title" data-i18n-html="hero.title">Everyday essentials,<br><span class="gradient-text">simply chosen.</span></h1>
+<p class="hero-sub" data-i18n="hero.sub">Care, home and lifestyle products for everyone. Clear choices, honest quality, made for your day.</p>
 <div class="hero-actions">
-<a href="#products" class="btn btn-primary">Shop Collection</a>
-<a href="#categories" class="btn btn-outline">Explore Categories</a>
-<a href="#music" class="btn btn-outline">&#9835; In-Store Music</a>
+<a href="#products" class="btn btn-primary" data-i18n="hero.shop">Shop Collection</a>
+<a href="#categories" class="btn btn-outline" data-i18n="hero.cats">Explore Categories</a>
+<a href="#music" class="btn btn-outline" data-i18n="hero.music">&#9835; In-Store Music</a>
 </div></div>
 </section>
 
 <section class="section music" id="music" aria-labelledby="music-title">
 <div class="container">
 <div class="section-header">
-<h2 class="section-title" id="music-title">In-Store Music</h2>
-<p class="section-desc">Continuous DJ mixes by Dino Ringov for dm stores. Press play once and it keeps going, mix after mix.</p>
+<h2 class="section-title" id="music-title" data-i18n="music.title">In-Store Music</h2>
+<p class="section-desc" data-i18n="music.desc">Continuous DJ mixes by Dino Ringov for dm stores. Press play once and it keeps going, mix after mix.</p>
 </div>
 
 <div class="player">
@@ -58,8 +60,8 @@
 <div class="np">
 <div class="np-cover" id="np-cover" aria-hidden="true"></div>
 <div class="np-text">
-<span class="np-label" id="np-label">Ready</span>
-<h3 class="np-title" id="np-title">Loading mixes&hellip;</h3>
+<span class="np-label" id="np-label" data-i18n="np.ready">Ready</span>
+<h3 class="np-title" id="np-title" data-i18n="np.loadingMixes">Loading mixes&hellip;</h3>
 <p class="np-meta" id="np-meta"></p>
 </div>
 </div>
@@ -72,7 +74,7 @@
 </div>
 
 <div class="filter-pills mood-pills" id="mood-pills" role="group" aria-label="Music style">
-<button class="filter-pill active" data-mood="all">All styles</button>
+<button class="filter-pill active" data-mood="all" data-i18n="music.all">All styles</button>
 <button class="filter-pill" data-mood="deep">Deep House</button>
 <button class="filter-pill" data-mood="minimal">Minimal</button>
 <button class="filter-pill" data-mood="tech">Tech House</button>
@@ -83,14 +85,14 @@
 </div>
 
 <div class="player-footer">
-<button class="btn btn-outline btn-store" id="btn-store">&#9974; Store mode</button>
-<a class="mc-credit" href="https://www.mixcloud.com/DinoRingov/" target="_blank" rel="noopener">All mixes on Mixcloud &rarr;</a>
+<button class="btn btn-outline btn-store" id="btn-store" data-i18n="music.store">&#9974; Store mode</button>
+<a class="mc-credit" href="https://www.mixcloud.com/DinoRingov/" target="_blank" rel="noopener" data-i18n="music.mixcloud">All mixes on Mixcloud &rarr;</a>
 </div>
 </div>
 
 <div class="queue">
 <div class="queue-head">
-<h4>Up next</h4>
+<h4 data-i18n="music.upnext">Up next</h4>
 <span class="queue-count" id="queue-count"></span>
 </div>
 <ol class="queue-list" id="queue-list"></ol>
@@ -101,7 +103,7 @@
 <div class="store-start" id="store-start" hidden>
 <button class="store-start-btn" id="store-start-btn">
 <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
-<span>Tap to start the music</span>
+<span data-i18n="music.tap">Tap to start the music</span>
 </button>
 </div>
 </section>
@@ -109,20 +111,20 @@
 <section class="section" id="products">
 <div class="container">
 <div class="section-header">
-<h2 class="section-title">dm brands</h2>
-<p class="section-desc">Everyday favourites from dm's own brands. Ask in store for availability and prices.</p>
+<h2 class="section-title" data-i18n="prod.title">dm brands</h2>
+<p class="section-desc" data-i18n="prod.desc">Everyday favourites from dm's own brands. Ask in store for availability and prices.</p>
 </div>
 
 <div class="filter-bar" role="search" aria-label="Product filters">
-<input type="text" id="search-input" class="search-input" placeholder="Search products or brands...">
+<input type="text" id="search-input" class="search-input" placeholder="Search products or brands..." data-i18n-ph="prod.search">
 <div class="filter-pills" id="filter-pills">
-<button class="filter-pill active" data-filter="all">All</button>
-<button class="filter-pill" data-filter="face">Face care</button>
-<button class="filter-pill" data-filter="hair">Hair</button>
-<button class="filter-pill" data-filter="body">Body care</button>
-<button class="filter-pill" data-filter="baby">Baby</button>
-<button class="filter-pill" data-filter="home">Home</button>
-<button class="filter-pill" data-filter="health">Health &amp; food</button>
+<button class="filter-pill active" data-filter="all" data-i18n="prod.all">All</button>
+<button class="filter-pill" data-filter="face" data-i18n="cat.face">Face care</button>
+<button class="filter-pill" data-filter="hair" data-i18n="cat.hair">Hair</button>
+<button class="filter-pill" data-filter="body" data-i18n="cat.body">Body care</button>
+<button class="filter-pill" data-filter="baby" data-i18n="cat.baby">Baby</button>
+<button class="filter-pill" data-filter="home" data-i18n="cat.home">Home</button>
+<button class="filter-pill" data-filter="health" data-i18n="cat.health">Health &amp; food</button>
 </div>
 </div>
 
@@ -130,7 +132,7 @@
 </div>
 
 <div class="load-more-wrap" style="text-align:center; margin-top:2rem;">
-<button class="btn btn-outline load-more" id="load-more" style="display:none;">Load More</button>
+<button class="btn btn-outline load-more" id="load-more" style="display:none;" data-i18n="prod.more">Load More</button>
 </div>
 </div>
 </section>
@@ -138,50 +140,50 @@
 <section class="section bg-alt" id="categories">
 <div class="container">
 <div class="section-header">
-<h2 class="section-title">Browse by category</h2>
-<p class="section-desc">Find the right product for every part of your day.</p>
+<h2 class="section-title" data-i18n="cats.title">Browse by category</h2>
+<p class="section-desc" data-i18n="cats.desc">Find the right product for every part of your day.</p>
 </div>
 <div class="category-grid">
 <div class="category-card" data-category="face">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Face care</h3>
-<p>Balea, alverde and more.</p>
+<h3 data-i18n="cat.face">Face care</h3>
+<p data-i18n="cats.face">Balea, alverde and more.</p>
 </div>
 </div>
 <div class="category-card" data-category="hair">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Hair</h3>
-<p>Shampoo, oils and salon care.</p>
+<h3 data-i18n="cat.hair">Hair</h3>
+<p data-i18n="cats.hair">Shampoo, oils and salon care.</p>
 </div>
 </div>
 <div class="category-card" data-category="body">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Body care</h3>
-<p>Shower, lotion and deodorant.</p>
+<h3 data-i18n="cat.body">Body care</h3>
+<p data-i18n="cats.body">Shower, lotion and deodorant.</p>
 </div>
 </div>
 <div class="category-card" data-category="baby">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Baby</h3>
-<p>babylove wipes and nappies.</p>
+<h3 data-i18n="cat.baby">Baby</h3>
+<p data-i18n="cats.baby">babylove wipes and nappies.</p>
 </div>
 </div>
 <div class="category-card" data-category="home">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Home</h3>
-<p>Denkmit and Profissimo.</p>
+<h3 data-i18n="cat.home">Home</h3>
+<p data-i18n="cats.home">Denkmit and Profissimo.</p>
 </div>
 </div>
 <div class="category-card" data-category="health">
 <div class="category-img"></div>
 <div class="category-info">
-<h3>Health &amp; food</h3>
-<p>Mivolis, Dontodent and dmBio.</p>
+<h3 data-i18n="cat.health">Health &amp; food</h3>
+<p data-i18n="cats.health">Mivolis, Dontodent and dmBio.</p>
 </div>
 </div>
 </div>
@@ -192,26 +194,26 @@
 <div class="container footer-grid">
 <div class="footer-brand">
 <a href="#" class="logo">dm<span>.</span>mk</a>
-<p class="footer-desc">In-store music and everyday dm brands.</p>
+<p class="footer-desc" data-i18n="foot.desc">In-store music and everyday dm brands.</p>
 </div>
 <div class="footer-links">
-<h4>This site</h4>
+<h4 data-i18n="foot.site">This site</h4>
 <ul>
-<li><a href="#music">In-store music</a></li>
-<li><a href="#products">dm brands</a></li>
-<li><a href="#categories">Categories</a></li>
+<li><a href="#music" data-i18n="foot.music">In-store music</a></li>
+<li><a href="#products" data-i18n="foot.brands">dm brands</a></li>
+<li><a href="#categories" data-i18n="foot.cats">Categories</a></li>
 </ul>
 </div>
 <div class="footer-links">
-<h4>dm Macedonia</h4>
+<h4 data-i18n="foot.dm">dm Macedonia</h4>
 <ul>
 <li><a href="https://www.dm.mk/" target="_blank" rel="noopener">dm.mk ↗</a></li>
-<li><a href="https://www.dm.mk/marki" target="_blank" rel="noopener">Brands at dm ↗</a></li>
+<li><a href="https://www.dm.mk/marki" target="_blank" rel="noopener" data-i18n="foot.dmbrands">Brands at dm ↗</a></li>
 </ul>
 </div>
 </div>
 <div class="footer-bottom">
-<p>&copy; <span id="year"></span> dm.mk. All rights reserved.</p>
+<p>&copy; <span id="year"></span> dm.mk. <span data-i18n="foot.rights">All rights reserved.</span></p>
 </div>
 </footer>
 
@@ -229,7 +231,7 @@
 </div>
 <p class="modal-desc" id="modal-desc">Product description goes here.</p>
 <div class="modal-actions">
-<a class="btn btn-primary" id="modal-link" href="https://www.dm.mk/" target="_blank" rel="noopener">See the brand on dm.mk ↗</a>
+<a class="btn btn-primary" id="modal-link" href="https://www.dm.mk/" target="_blank" rel="noopener" data-i18n="prod.brandLink">See the brand on dm.mk ↗</a>
 </div>
 </div>
 </div>

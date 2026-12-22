@@ -121,8 +121,8 @@
   function setPlaying(isPlaying) {
     playing = isPlaying;
     btnPlay.classList.toggle('is-playing', isPlaying);
-    btnPlay.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
-    npLabel.textContent = isPlaying ? 'Now playing' : (started ? 'Paused' : 'Ready');
+    btnPlay.setAttribute('aria-label', isPlaying ? t('aria.pause') : t('aria.play'));
+    npLabel.textContent = isPlaying ? t('np.playing') : (started ? t('np.paused') : t('np.ready'));
     document.body.classList.toggle('music-playing', isPlaying);
   }
 
@@ -148,7 +148,7 @@
       li.appendChild(btn);
       queueList.appendChild(li);
     });
-    queueCount.textContent = queue.length ? `${queue.length} mixes` : '';
+    queueCount.textContent = queue.length ? t('music.mixes', { n: queue.length }) : '';
     if (!started && queue[0]) showNowPlaying(queue[0]);
   }
 
@@ -183,7 +183,7 @@
     $('mc-frame').classList.add('active');
     showNowPlaying(mix);
     renderQueue();
-    npLabel.textContent = 'Loading…';
+    npLabel.textContent = t('np.loading');
     if (widget && typeof widget.load === 'function') {
       widget.load(mix.key, true);
     } else {
@@ -222,14 +222,14 @@
 
   function enterStoreMode(showStart) {
     document.body.classList.add('store-mode');
-    btnStore.textContent = '✕ Exit store mode';
+    btnStore.textContent = t('music.exit');
     if (showStart && !started) storeStart.hidden = false;
     keepAwake();
   }
 
   function exitStoreMode() {
     document.body.classList.remove('store-mode');
-    btnStore.innerHTML = '&#9974; Store mode';
+    btnStore.textContent = t('music.store');
     storeStart.hidden = true;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (wakeLock) wakeLock.release().catch(() => {});
@@ -291,11 +291,11 @@
     if (!library.length) throw new Error('No mixes found');
     buildQueue(false);
     [btnPlay, btnPrev, btnNext].forEach(b => { b.disabled = false; });
-    npLabel.textContent = 'Ready';
+    npLabel.textContent = t('np.ready');
   }).catch(err => {
     console.error(err);
-    npLabel.textContent = 'Unavailable';
-    npTitle.textContent = 'Could not load the mixes';
-    npMeta.textContent = 'Check the internet connection and reload the page.';
+    npLabel.textContent = t('np.unavailable');
+    npTitle.textContent = t('np.failed');
+    npMeta.textContent = t('np.failedHint');
   });
 })();
