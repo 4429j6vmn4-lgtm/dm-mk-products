@@ -145,13 +145,5 @@ document.getElementById('header').style.boxShadow=window.scrollY>20?'0 6px 24px 
 // Year
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Forms
-document.getElementById('newsletter').addEventListener('submit',e=>{
-e.preventDefault();alert('Thanks for subscribing!');e.target.reset();
-});
-document.querySelector('#contact form').addEventListener('submit',e=>{
-e.preventDefault();alert('Message sent. We\'ll be in touch soon.');e.target.reset();
-});
-
 // Init
 render();
