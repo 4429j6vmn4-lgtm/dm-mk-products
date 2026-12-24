@@ -197,8 +197,6 @@ img{max-width:100%;display:block}
 .btn-store{padding:0.6rem 1.15rem;font-size:0.88rem}
 .mc-credit{color:var(--muted);font-size:0.85rem}
 .mc-credit:hover{color:var(--navy)}
-.mc-buy{font-weight:600;color:var(--navy)}
-body.store-mode .mc-buy{display:none}
 .queue{display:flex;flex-direction:column;min-height:0}
 .queue-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
 .queue-head h4{font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
